@@ -84,7 +84,7 @@ body.sb .mm-only{display:none}
 }
 
 main{min-width:0}
-.block{padding:56px 72px;border-bottom:1px solid var(--line)}
+.block{padding:40px 72px;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.015em;line-height:1.18}
 .lede{color:var(--muted);font-size:18.5px;margin-top:14px}
 
@@ -331,12 +331,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 }
 
 /* CTA */
-.cta-block{display:grid;grid-template-columns:2fr 1fr;gap:56px;align-items:center}
+.cta-block{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
 .cta-block h2{max-width:16em}
 .cta-block p{color:var(--muted);margin-top:14px;max-width:46ch;font-size:18px}
-.cta-block .actions{justify-self:end}
+.cta-block .actions{justify-self:start}
 
-.colophon{padding:44px 72px;color:var(--muted);font-size:17px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.colophon{padding:36px 72px;color:var(--muted);font-size:17px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .colophon a{color:var(--navy);font-weight:600}
 /* confidentiality fine print: drops onto its own full-width line below the
    contact row, set off by a hairline rule */
@@ -362,7 +362,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   aside .foot{grid-column:1 / -1;display:none;margin-top:24px;padding-top:0}
   aside.open nav{display:flex}
   aside.open .foot{display:block}
-  .block{padding:34px 18px}
+  .block{padding:28px 18px}
   /* full-width text on mobile, so use an even blue veil (text is white here too)
      and anchor the image bottom-right so the arrow stays in frame */
   .hero-home{padding-top:32px;padding-bottom:0;
@@ -406,7 +406,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
    (the 4/5-node timelines actually overflow). Ease them down a tier so the
    1021-1240px range — e.g. 1024 landscape iPad, 1210x807 — stays clean. */
 @media (min-width:1021px) and (max-width:1240px){
-  .block{padding:52px 48px}
+  .block{padding:38px 48px}
   .how-grid,.how-grid.three,.how-grid.five{grid-template-columns:1fr;gap:30px}
   .how-line{display:none}
   .est-panel{grid-template-columns:1fr}
@@ -418,13 +418,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   .ai-caps{grid-template-columns:repeat(2,1fr);gap:32px}
   .stats{grid-template-columns:repeat(2,1fr);gap:40px}
   .list .row{grid-template-columns:200px 1fr}
-  .colophon{padding:44px 48px}
+  .colophon{padding:36px 48px}
 }
 
 /* very small phones: trim padding and equalise the persona pills so nothing
    crowds the edges on 320-380px screens */
 @media (max-width:430px){
-  .block{padding:30px 16px}
+  .block{padding:24px 16px}
   .hero h1{font-size:clamp(30px,8.5vw,40px)}
   .colophon{padding:26px 16px;flex-direction:column;gap:10px}
   .controls{padding:28px 18px}
@@ -480,4 +480,95 @@ body.con .st p{font-size:18px}
   .hero-home{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
   .hero-home .persona-top{margin-bottom:7vh}
   .hero-home .hero-center{padding-bottom:0}
+}
+
+/* ===== IntiEdge Insights (blog) ===== */
+.insights-grid{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.post-card{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 30px 26px;box-shadow:0 14px 40px rgba(11,42,99,.07);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.post-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.post-card:hover{transform:translateY(-3px);box-shadow:0 22px 54px rgba(11,42,99,.13)}
+.post-card .date{font-family:Montserrat,sans-serif;font-weight:700;font-size:14.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.post-card h3{font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);font-size:21px;line-height:1.25;margin-top:12px}
+.post-card p{color:var(--muted);font-size:17px;margin-top:12px;line-height:1.55}
+.post-card .more{display:inline-block;margin-top:16px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15.5px;color:var(--navy);border-bottom:2px solid var(--blue);padding-bottom:2px}
+.empty-state{color:var(--muted);font-size:18.5px;padding:8px 0}
+
+.post-full{max-width:760px}
+.post-full .back{display:inline-block;margin-bottom:22px}
+.post-full .date{font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.post-full h1{font-size:clamp(30px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em;color:var(--navy);margin-top:10px}
+.post-body{margin-top:26px;color:var(--ink);font-size:18.5px;line-height:1.7}
+.post-body > *:first-child{margin-top:0}
+.post-body p{margin-top:18px}
+.post-body h2{font-size:26px;color:var(--navy);margin-top:34px;line-height:1.25}
+.post-body h3{font-size:21px;color:var(--navy);margin-top:26px;line-height:1.3}
+.post-body h4{font-size:18px;color:var(--navy);margin-top:22px;line-height:1.35;letter-spacing:.01em}
+.post-body img{max-width:100%;height:auto;display:block;border-radius:8px;margin-top:22px}
+.post-body ul,.post-body ol{margin-top:18px;padding-left:24px}
+.post-body li{margin-top:8px}
+.post-body a{color:var(--blue);font-weight:600;text-decoration:underline}
+.post-body blockquote{margin:24px 0;padding:8px 0 8px 22px;border-left:4px solid var(--blue);color:var(--navy);font-style:italic}
+.post-body code{background:var(--mist);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.92em}
+.post-body hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+
+/* ===== Insights admin ===== */
+.admin{background:linear-gradient(180deg,#F4F8FC 0%,#E9F1FB 100%);min-height:100dvh}
+.admin-wrap{max-width:820px;margin:0 auto;padding:28px 22px 60px}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:22px}
+.admin-top .logo{flex-direction:row;align-items:center;gap:10px}
+.admin-top .logo .logo-mark{height:46px;width:auto}
+.admin-top .logo .logo-word{height:auto;width:128px}
+.admin-title{font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);font-size:18px}
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(11,42,99,.07);padding:28px 30px;margin-top:20px}
+.admin-card h2{font-size:22px;color:var(--navy)}
+.admin-card .form{margin-top:18px;max-width:none;border:none;box-shadow:none;padding:0;border-radius:0}
+.admin-card .form::before{display:none}
+.admin-card .btn.lt{border:1px solid var(--line)}
+.admin .form-status{display:block;margin-top:0}
+.admin-session{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.muted-note{color:var(--muted);font-size:15.5px;font-weight:400}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy);margin-top:6px;cursor:pointer}
+.check input{width:18px;height:18px}
+.mini{font-family:Montserrat,sans-serif;font-weight:700;font-size:14.5px;padding:9px 16px;background:var(--mist);color:var(--navy);border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:background .2s,border-color .2s}
+.mini:hover{background:#E2EFFC;border-color:var(--blue)}
+.mini.danger{color:#C0392B}
+.mini.danger:hover{background:#FCE9E7;border-color:#C0392B}
+/* Quill visual editor — styled so the writing surface matches the article.
+   Rules are scoped under .admin so they outrank Quill's own snow.css. */
+.admin .ql-toolbar.ql-snow{border-color:var(--line);border-radius:8px 8px 0 0;background:var(--mist)}
+.admin .ql-container.ql-snow{border-color:var(--line);border-radius:0 0 8px 8px;font-family:'Source Sans 3',sans-serif}
+.admin .ql-editor{min-height:340px;font-size:18px;line-height:1.7;color:var(--ink)}
+.admin .ql-editor.ql-blank::before{color:var(--muted);font-style:normal;font-size:18px}
+.admin .ql-editor h2{font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;color:var(--navy);line-height:1.25}
+.admin .ql-editor h3{font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;color:var(--navy);line-height:1.3}
+.admin .ql-editor h4{font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;color:var(--navy);line-height:1.35}
+.admin .ql-editor blockquote{border-left:4px solid var(--blue);color:var(--navy);font-style:italic}
+.admin .ql-editor a{color:var(--blue)}
+.admin .ql-editor img{max-width:100%;height:auto;border-radius:8px}
+/* Plain-language labels on the heading picker (Quill defaults to "Heading 2" etc.) */
+.ql-snow .ql-picker.ql-header{width:150px}
+.ql-snow .ql-picker.ql-header .ql-picker-options{width:160px}
+.ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item::before{content:'Normal text'}
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before{content:'Heading'}
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before{content:'Subheading'}
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="4"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="4"]::before{content:'Small heading'}
+.editor-status{font-size:14px;color:var(--muted);margin-top:8px;display:none}
+.editor-status.show{display:block}
+.editor-status.err{color:#C0392B}
+.post-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.post-row:first-child{border-top:none}
+.post-row .pr-main b{font-family:Montserrat,sans-serif;color:var(--navy);font-size:17px}
+.post-row .pr-meta{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.pill-on{color:#157347;font-weight:700}
+.pill-off{color:var(--muted);font-weight:700}
+.pr-actions{display:flex;gap:8px;flex-shrink:0}
+
+@media (max-width:760px){
+  .insights-grid{grid-template-columns:1fr;gap:22px}
+  .admin-card{padding:22px 18px}
+  .post-row{flex-direction:column;align-items:flex-start}
 }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>IntiEdge Insights | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="admin">
+
+<div class="admin-wrap">
+  <header class="admin-top">
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt=""><img class="logo-word" src="assets/logo-word.png" alt="IntiEdge Partners"></a>
+    <div class="admin-title"><span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> Insights &middot; Admin</div>
+  </header>
+
+  <div id="notConfigured" class="admin-card" style="display:none">
+    <h2>Backend not configured yet</h2>
+    <p class="muted-note">The Insights backend has not been connected. Add the Supabase project URL and anon key to <code>insights-config.js</code> (see <code>supabase/SETUP.md</code>), then reload this page to sign in.</p>
+  </div>
+
+  <div id="loginView" class="admin-card" style="display:none">
+    <h2>Sign in</h2>
+    <p class="muted-note">Publishing is restricted to the IntiEdge account. There is no public sign-up.</p>
+    <form id="loginForm" class="form" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="btn">Sign in</button>
+        <span class="form-status" id="loginStatus"></span>
+      </div>
+    </form>
+  </div>
+
+  <div id="adminView" style="display:none">
+    <div class="admin-card">
+      <div class="admin-session">
+        <span class="muted-note">Signed in as <b id="whoami"></b></span>
+        <button type="button" class="mini" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2 id="formTitle">New post</h2>
+      <form id="postForm" class="form" novalidate>
+        <div class="field">
+          <label for="fTitle">Title</label>
+          <input type="text" id="fTitle" required>
+        </div>
+        <div class="field">
+          <label for="fExcerpt">Excerpt <span class="muted-note">(optional, shown on the listing)</span></label>
+          <input type="text" id="fExcerpt" maxlength="240">
+        </div>
+        <div class="field">
+          <label for="fDate">Date posted <span class="muted-note">(controls the displayed date and ordering; leave blank on a new post to use today)</span></label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="field">
+          <label for="editor">Body <span class="muted-note">(format your text with the toolbar — what you see here is how it will look when published)</span></label>
+          <div id="editor"></div>
+          <div class="editor-status" id="editorStatus"></div>
+          <input type="file" id="fImage" accept="image/*" hidden>
+        </div>
+        <label class="check"><input type="checkbox" id="fPublished"> Published (visible on the public Insights page)</label>
+        <div class="submit-row">
+          <button type="submit" class="btn">Save post</button>
+          <button type="button" class="mini" id="resetBtn" style="display:none">Cancel edit</button>
+          <span class="form-status" id="saveStatus"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h2>Your posts</h2>
+      <div id="postsAdmin"></div>
+    </div>
+
+    <div class="admin-card">
+      <h2>Change password</h2>
+      <form id="pwForm" class="form" novalidate>
+        <div class="field">
+          <label for="pwNew">New password</label>
+          <input type="password" id="pwNew" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn">Update password</button>
+          <span class="form-status" id="pwStatus"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="insights-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script src="insights-md.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
