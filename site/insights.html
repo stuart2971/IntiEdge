@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IntiEdge Partners | IntiEdge Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="ins">
+<script>try{if(localStorage.getItem('iePersona')==='sb')document.body.classList.add('sb')}catch(e){}</script>
+
+<div class="layout">
+  <aside>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt=""><img class="logo-word" src="assets/logo-word.png" alt="IntiEdge Partners"></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+    <nav id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Shelly</a>
+      <a href="services.html">Services</a>
+      <a href="why-intiedge.html">Why <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span></a>
+      <a href="client-success.html">Success Stories</a>
+      <a href="approach.html">How We Work</a>
+      <a href="ai.html">AI Enablement</a>
+      <a href="insights.html" class="on"><span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> Insights</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="foot">
+      <a class="btn" href="contact.html">Let's Connect</a>
+    </div>
+    <svg class="aside-wave" viewBox="0 0 48 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ieWave" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#118DA3"/>
+          <stop offset="1" stop-color="#148EEA"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 0 L0 800 L14 800 C 30 560 32 240 16 0 Z" fill="#0B2A63"/>
+      <path d="M22 -8 C 38 240 36 560 20 808" fill="none" stroke="url(#ieWave)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </aside>
+
+  <main>
+    <div class="block hero">
+      <div class="kicker rv">IntiEdge Insights</div>
+      <h1 class="rv">Practical ideas for leaders building <span>stronger businesses</span>.</h1>
+      <p class="rv" style="margin-top:24px">Every week I share lessons from finance, operations, leadership, AI, and business transformation, based on real projects, real challenges, and practical experience.</p>
+    </div>
+
+    <div class="block" id="insights">
+      <p class="empty-state" id="insightsStatus" style="display:none"></p>
+      <div class="post-full rv" id="insightsDetail" style="display:none"></div>
+      <div class="insights-grid rv" id="insightsList"></div>
+    </div>
+
+    <div class="colophon">
+      <span>shelly@intiedge.com &nbsp;|&nbsp; 1-226-678-3324 &nbsp;|&nbsp; London, Ontario, Canada</span>
+      <a href="https://www.linkedin.com/in/shellymoffat/">LinkedIn</a>
+    </div>
+  </main>
+</div>
+
+<script src="site.js"></script>
+<script src="insights-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script src="insights-md.js"></script>
+<script src="insights.js"></script>
+</body>
+</html>

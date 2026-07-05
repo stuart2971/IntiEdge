@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 </head>
 <body class="con">
 <script>try{if(localStorage.getItem('iePersona')==='sb')document.body.classList.add('sb')}catch(e){}</script>
@@ -17,16 +18,17 @@
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     <nav id="siteNav">
       <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="approach.html">Approach</a>
-      <a href="client-success.html">Client Success</a>
       <a href="about.html">About Shelly</a>
+      <a href="services.html">Services</a>
       <a href="why-intiedge.html">Why <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span></a>
+      <a href="client-success.html">Success Stories</a>
+      <a href="approach.html">How We Work</a>
       <a href="ai.html">AI Enablement</a>
+      <a href="insights.html"><span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> Insights</a>
       <a href="contact.html" class="on">Contact</a>
     </nav>
     <div class="foot">
-      <a class="btn" href="mailto:shelly@intiedge.com">Book a Discovery Call</a>
+      <a class="btn" href="mailto:shelly@intiedge.com">Let's Connect</a>
     </div>
     <svg class="aside-wave" viewBox="0 0 48 800" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -46,6 +48,12 @@
       <h1 class="rv">Let's start <span>the conversation</span>.</h1>
       <p class="rv" style="margin-top:24px">Let's discuss your current challenges, priorities, and opportunities for improvement. The first conversation is always complimentary. No obligation. No pressure. Just a practical discussion about your business and how <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> may be able to help.</p>
       <a class="btn rv" href="mailto:shelly@intiedge.com?subject=Discovery%20Call%20Request" style="margin-top:34px">Book a Discovery Call</a>
+    </div>
+
+    <div class="block" id="schedule">
+      <h2 class="rv">Schedule a call</h2>
+      <p class="lede rv">Pick a time that works for you and Shelly will meet you there. Thirty minutes, complimentary, no obligation.</p>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/shelly-intiedge/intro-call?hide_gdpr_banner=1&amp;primary_color=148eea" style="min-width:0;width:100%;height:700px"></div>
     </div>
 
     <div class="block" id="message">
@@ -111,7 +119,6 @@
           <h2>Shelly Moffat, MBA</h2>
           <p><span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> Partners Inc. Finance leadership, operational excellence, and AI-enabled growth for businesses ready to scale cleanly.</p>
           <p style="margin-top:14px">shelly@intiedge.com<br>1-226-678-3324<br>London, Ontario, Canada</p>
-          <a class="btn lt" href="mailto:shelly@intiedge.com?subject=Discovery%20Call%20Request">Book a Discovery Call</a>
         </div>
       </div>
     </div>
@@ -119,11 +126,12 @@
     <div class="colophon">
       <span>shelly@intiedge.com &nbsp;|&nbsp; 1-226-678-3324 &nbsp;|&nbsp; London, Ontario, Canada</span>
       <a href="https://www.linkedin.com/in/shellymoffat/">LinkedIn</a>
-      <p class="disclaimer">To protect client confidentiality, company names and certain project details have been generalized. Results reflect actual engagements led by Shelly Moffat throughout her executive career.</p>
     </div>
   </main>
 </div>
 
 <script src="site.js"></script>
+<!-- Calendly inline widget (self-initializes from .calendly-inline-widget) -->
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </body>
 </html>
