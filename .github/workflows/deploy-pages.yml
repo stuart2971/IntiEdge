@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        with:
+          # Force the Pages build source to "GitHub Actions" (build type: workflow).
+          # Without this, deploy-pages@v4 fails with a 404 if the Pages source was
+          # switched to a branch or left unconfigured.
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
