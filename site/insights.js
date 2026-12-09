@@ -28,6 +28,9 @@
   function renderBody(body) {
     if (!body) return '';
     if (/^\s*</.test(body)) {
+      // Quill's getSemanticHTML stored every word space as &nbsp;, which stops
+      // the browser from wrapping lines; restore normal spaces before display.
+      body = body.replace(/&nbsp;| /g, ' ');
       if (window.DOMPurify) {
         return window.DOMPurify.sanitize(body, {
           ALLOWED_TAGS: ['h2', 'h3', 'h4', 'p', 'br', 'strong', 'em', 'u', 's', 'a', 'ul', 'ol', 'li', 'blockquote', 'img', 'code', 'pre', 'hr', 'span'],
@@ -40,6 +43,11 @@
     return window.ieRenderMarkdown(body);
   }
 
+  var postId = new URLSearchParams(location.search).get('post');
+  // Single-post view slims the hero (CSS hides its h1/lede) so the post title
+  // is the page's only h1.
+  if (postId) { document.body.classList.add('post-view'); }
+
   if (!url || !key || typeof window.supabase === 'undefined') {
     listEl.style.display = 'none';
     setStatus('Insights are coming soon. Check back shortly.');
@@ -47,7 +55,6 @@
   }
 
   var sb = window.supabase.createClient(url, key);
-  var postId = new URLSearchParams(location.search).get('post');
 
   if (postId) { loadDetail(postId); } else { loadList(); }
 

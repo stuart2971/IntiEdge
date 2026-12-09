@@ -81,7 +81,9 @@
     var html = quill.getSemanticHTML();
     // Quill represents an empty editor as an empty paragraph / lone <br>.
     if (/^\s*(<p>\s*(<br\s*\/?>)?\s*<\/p>\s*)*$/i.test(html)) return '';
-    return html;
+    // getSemanticHTML writes every word space as &nbsp;, which would stop the
+    // public page from wrapping lines; store normal spaces instead.
+    return html.replace(/&nbsp;| /g, ' ');
   }
 
   // ---- image upload (Supabase Storage bucket 'insights-images', public) ----
