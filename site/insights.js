@@ -66,6 +66,8 @@
       .then(function (res) {
         if (res.error) { setStatus('Insights are temporarily unavailable. Please try again later.'); return; }
         var rows = res.data || [];
+        var countEl = document.getElementById('insightsCount');
+        if (countEl) countEl.textContent = rows.length ? rows.length + ' published insight' + (rows.length === 1 ? '' : 's') + ' · Newest first' : '';
         if (!rows.length) { setStatus('No insights published yet. Check back soon.'); return; }
         listEl.innerHTML = rows.map(function (p) {
           return '<a class="post-card" href="insights.html?post=' + encodeURIComponent(p.id) + '">' +

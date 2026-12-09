@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
-<script>try{if(localStorage.getItem('iePersona')==='sb')document.body.classList.add('sb')}catch(e){}</script>
+<body class="home">
+<script>try{var p=localStorage.getItem('iePersona');if(p==='sb'||p==='np')document.body.classList.add(p)}catch(e){}</script>
 
 <div class="layout">
   <aside>
@@ -45,9 +45,10 @@
     <div class="block hero hero-home" id="top">
       <div class="persona-top">
         <span class="q">Which sounds more like you?</span>
-        <div class="seg" role="group" aria-label="Choose your business type">
-          <button id="segMM" class="on">Mid-market</button>
-          <button id="segSB">Small business</button>
+        <div class="seg" role="group" aria-label="Choose your organization type">
+          <button type="button" id="segMM" class="on" aria-pressed="true">Mid-market</button>
+          <button type="button" id="segSB" aria-pressed="false">Small business</button>
+          <button type="button" id="segNP" aria-pressed="false">Not-for-Profit</button>
         </div>
       </div>
       <div class="hero-center">
@@ -61,48 +62,53 @@
             <p>Clarity, efficiency, and better decisions for owners whose business has outgrown the spreadsheets.</p>
           </div>
         </div>
+          <div class="np-only">
+            <h1>Less time chasing paperwork. <span>More time delivering programs.</span></h1>
+            <p>We help not-for-profit leaders and their bookkeepers get more out of their accounting software, strengthen financial controls, and give boards and funders a clearer picture of how money is spent. We simplify approvals, reduce duplicate data entry, and connect finance and program information so your team has more time to deliver programs.</p>
+            <a class="btn" href="contact.html">Book a Discovery Call</a>
+          </div>
       </div>
     </div>
 
     <div class="block" id="estimator">
       <h2 class="rv">Your numbers</h2>
-      <p class="lede rv">Tuned to the profile you chose above. Move the sliders to match your reality.</p>
+      <p class="lede rv"><span class="business-only">Tuned to the profile you chose above. Move the sliders to match your reality.</span><span class="np-only">See how much time your team could reclaim by simplifying reporting and automating routine finance tasks. Move the sliders to reflect how your team works today.</span></p>
       <div class="est-panel rv">
         <div class="controls">
           <div class="ctl">
-            <label><span class="mm-only">Hours your finance team spends on reporting each month</span><span class="sb-only">Hours you spend on reports and bookkeeping each month</span> <output id="oRep">60</output></label>
+            <label for="rRep"><span class="mm-only">Hours your finance team spends on reporting each month</span><span class="sb-only">Hours you spend on reports and bookkeeping each month</span><span class="np-only">Hours spent on reporting each month</span> <output id="oRep">60</output></label>
             <input type="range" id="rRep" min="20" max="300" value="60" step="5">
-            <div class="hintline"><span class="mm-only">Month-end close, management reports, board packs, consolidations.</span><span class="sb-only">Month-end numbers, invoicing follow-ups, chasing spreadsheets.</span></div>
+            <div class="hintline"><span class="mm-only">Month-end close, management reports, board packs, consolidations.</span><span class="sb-only">Month-end numbers, invoicing follow-ups, chasing spreadsheets.</span><span class="np-only">Include month-end reports, board packages, and reports for funders and government agencies.</span></div>
           </div>
           <div class="ctl">
-            <label>Hours spent on manual processing each month <output id="oProc">100</output></label>
+            <label for="rProc">Hours spent on manual processing each month <output id="oProc">100</output></label>
             <input type="range" id="rProc" min="20" max="500" value="100" step="10">
-            <div class="hintline"><span class="mm-only">Invoicing, accounts payable, data entry, copying between systems.</span><span class="sb-only">Invoicing, paying bills, data entry, retyping things between tools.</span></div>
+            <div class="hintline"><span class="mm-only">Invoicing, accounts payable, data entry, copying between systems.</span><span class="sb-only">Invoicing, paying bills, data entry, retyping things between tools.</span><span class="np-only">Include invoice entry, expense claims, approval follow-ups, and copying data between systems.</span></div>
           </div>
           <div class="ctl">
-            <label>Average loaded cost per hour <output id="oRate">$55</output></label>
+            <label for="rRate">Average loaded cost per hour <output id="oRate">$55</output></label>
             <input type="range" id="rRate" min="30" max="150" value="55" step="5">
-            <div class="hintline">Salary plus overhead for the people doing this work.</div>
+            <div class="hintline"><span class="business-only">Salary plus overhead for the people doing this work.</span><span class="np-only">Include wages, benefits, and employer payroll costs for the people doing the work.</span></div>
           </div>
         </div>
         <div class="result">
           <div class="label">Estimated recoverable time</div>
           <b><span id="hrs">960</span> <span>hours / year</span></b>
-          <div class="sub">that automation could hand back to your team</div>
+          <div class="sub"><span class="business-only">that automation could hand back to your team</span><span class="np-only">Hours your team could put back into program delivery and planning each year.</span></div>
           <div class="row2">
             <div class="label">Estimated annual value</div>
-            <b>$<span id="dollars">52,800</span></b>
+            <b>$<span id="dollars">52,800</span></b><div class="sub np-only">The estimated dollar value of the staff time your team could reclaim.</div>
           </div>
         </div>
       </div>
-      <p class="basis rv">Illustrative estimate assuming a 50% reduction in the hours above, consistent with results Shelly has delivered in past roles (65% faster invoicing, 50% faster AP processing). Your discovery call produces a real number for your business.</p>
+      <p class="basis rv"><span class="business-only">Illustrative estimate assuming a 50% reduction in the hours above, consistent with results Shelly has delivered in past roles (65% faster invoicing, 50% faster AP processing). Your discovery call produces a real number for your business.</span><span class="np-only">Illustrative estimate assuming a 50% reduction in the hours you enter, not a guaranteed outcome or a not-for-profit benchmark. Your discovery call helps assess what is practical for your organization.</span></p>
     </div>
 
     <div class="block" id="proof">
       <div class="proof-band rv">
         <div class="proof-copy">
-          <h2>From estimate to evidence</h2>
-          <p>These numbers are not hypothetical. The same approach has delivered measurable results in real engagements.</p>
+          <h2><span class="business-only">From estimate to evidence</span><span class="np-only">Experience behind the approach</span></h2>
+          <p><span class="business-only">These numbers are not hypothetical. The same approach has delivered measurable results in real engagements.</span><span class="np-only">In a previous senior finance leadership role, Shelly modernized finance and contract workflows at an anonymized SaaS organization. Explore the results and how the principles can apply to nonprofit teams.</span></p>
           <a class="btn lt" href="client-success.html">Read the client success stories</a>
         </div>
         <div class="proof-stats">
@@ -132,10 +138,26 @@
     <div class="block" id="challenges">
       <div class="swap">
         <h2 class="mm-only">The challenges we're hired for</h2>
-        <h2 class="sb-only">Do any of these sound familiar?</h2>
+        <h2 class="sb-only">Do any of these sound familiar?</h2><h2 class="np-only">Do any of these sound familiar?</h2>
         <p class="lede"><span class="mm-only">Six patterns we see in growing organizations. Open one to see how <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> responds.</span><span class="sb-only">If you've said any of these out loud this month, you're who we built this for. Open one to see our answer.</span></p>
       </div>
       <div class="acc swap">
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“Every funder report feels like starting from scratch.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We help you track spending by grant or program, monitor eligible expenses, and stay ahead of reporting deadlines. Your team can see what’s been spent, what’s available, and what’s due.</p></div></div></div>
+        </div>
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“Getting ready for an audit takes weeks.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We build clear approval steps, monthly reconciliations, and accessible supporting records into your day-to-day work. When someone asks who approved a payment or which grant covered it, your team can find the answer quickly.</p></div></div></div>
+        </div>
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“Our board asks what we spent and what it delivered. The answers live in different systems.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We help connect your accounting software with the tools your team uses to manage programs. That makes it easier to see spending alongside program milestones and flag budget pressures early.</p></div></div></div>
+        </div>
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“We’re delivering more programs with the same small team.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We automate routine work such as capturing invoices and receipts, routing approvals, and compiling reports. Your team keeps control of payment decisions and gets the training and documentation to run the new workflows day to day.</p></div></div></div>
+        </div>
         <div class="acc-item mm-only">
           <button class="acc-head"><h3>Limited visibility into performance and profitability</h3><span class="x"></span></button>
           <div class="acc-body"><div class="inner"><div><b>How <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> responds</b><p>KPI frameworks and live dashboards built on your real data, like the unified Power BI reporting Shelly designed across a ten-company group.</p></div></div></div>
@@ -193,17 +215,17 @@
       <h2 class="rv">Where we focus</h2>
       <div class="cols">
         <div class="rv">
-          <h3>Finance Leadership</h3>
+          <h3>Finance Leadership</h3><p class="np-only">Clear reporting for boards and funders, grant and program visibility, and financial controls that support confident oversight.</p>
           <p class="mm-only">Fractional CFO and interim controller leadership: reporting and analysis, budgeting and forecasting, cash flow, KPI development, and governance support.</p>
           <p class="sb-only">An experienced finance leader in your corner: clear monthly numbers, cash flow you can trust, and budgets that actually guide decisions.</p>
         </div>
         <div class="rv">
-          <h3>Operations &amp; Process</h3>
+          <h3>Operations &amp; Process</h3><p class="np-only">Simpler approvals, accessible supporting records, and clear responsibilities that help a lean team deliver programs.</p>
           <p class="mm-only">Process mapping and optimization, workflow redesign, organizational effectiveness, performance management, and the discipline to scale cleanly.</p>
           <p class="sb-only">Less chaos, fewer spreadsheets. We untangle how work gets done and rebuild it so growth feels like progress again.</p>
         </div>
         <div class="rv">
-          <h3>Technology &amp; AI</h3>
+          <h3>Technology &amp; AI</h3><p class="np-only">Better use of your accounting software, connected program information, and practical automation with training and documentation.</p>
           <p class="mm-only">AI readiness, reporting automation, dashboard development, ERP and systems optimization, and practical adoption strategies that pay for themselves.</p>
           <p class="sb-only">Practical automation that gives your team hours back every week. No jargon, no replacing people, just less busywork.</p>
         </div>
@@ -226,8 +248,8 @@
     <div class="block" id="contact">
       <div class="cta-block">
         <div class="rv">
-          <h2>The first conversation is always complimentary.</h2>
-          <p class="swap"><span class="mm-only">Thirty minutes with a senior operator. No obligation, a practical discussion about your organization.</span><span class="sb-only">Thirty minutes, no obligation, no sales pressure. Just a practical chat about your business.</span></p>
+          <h2><span class="business-only">The first conversation is always complimentary.</span><span class="np-only">Where is your team losing the most time?</span></h2>
+          <p class="swap"><span class="mm-only">Thirty minutes with a senior operator. No obligation, a practical discussion about your organization.</span><span class="sb-only">Thirty minutes, no obligation, no sales pressure. Just a practical chat about your business.</span><span class="np-only">Tell us which finance task takes more effort than it should. We’ll help you identify where a simpler process could free up time or strengthen oversight.</span></p>
         </div>
         <div class="actions rv">
           <a class="btn" href="contact.html">Book a Discovery Call</a>

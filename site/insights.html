@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="ins">
-<script>try{if(localStorage.getItem('iePersona')==='sb')document.body.classList.add('sb')}catch(e){}</script>
+<script>try{var p=localStorage.getItem('iePersona');if(p==='sb'||p==='np')document.body.classList.add(p)}catch(e){}</script>
 
 <div class="layout">
   <aside>
@@ -51,7 +51,8 @@
     <div class="block" id="insights">
       <p class="empty-state" id="insightsStatus" style="display:none"></p>
       <div class="post-full rv" id="insightsDetail" style="display:none"></div>
-      <div class="insights-grid rv" id="insightsList"></div>
+      <p class="insights-count" id="insightsCount" role="status"></p>
+      <div class="insights-grid" id="insightsList"></div>
     </div>
 
     <div class="colophon">

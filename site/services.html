@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="svc">
-<script>try{if(localStorage.getItem('iePersona')==='sb')document.body.classList.add('sb')}catch(e){}</script>
+<script>try{var p=localStorage.getItem('iePersona');if(p==='sb'||p==='np')document.body.classList.add(p)}catch(e){}</script>
 
 <div class="layout">
   <aside>

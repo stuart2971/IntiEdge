@@ -42,8 +42,9 @@ if (rRep) {
     hrs.textContent = savedHours.toLocaleString('en-CA');
     dollars.textContent = (savedHours * +rRate.value).toLocaleString('en-CA');
   }
-  applyCalcPersona = sb => {
-    const p = CALC[sb ? 'sb' : 'mm'];
+  applyCalcPersona = persona => {
+    // Nonprofit uses the existing illustrative controls; no sector benchmark is implied.
+    const p = CALC[persona === 'sb' ? 'sb' : 'mm'];
     [['rep', rRep], ['proc', rProc], ['rate', rRate]].forEach(([k, s]) => {
       s.min = p[k].min; s.max = p[k].max; s.step = p[k].step; s.value = p[k].val;
     });
@@ -55,36 +56,54 @@ if (rRep) {
 
 // persona: the choice persists across pages (applied to <body> before paint by
 // the inline head script); the toggle itself now lives only on the home hero.
-const isSB = document.body.classList.contains('sb');
-applyCalcPersona(isSB); // sync any calculator on the page to the stored choice
-
-const segMM = document.getElementById('segMM'), segSB = document.getElementById('segSB');
-if (segMM && segSB) {
-  segMM.classList.toggle('on', !isSB);
-  segSB.classList.toggle('on', isSB);
-  const setPersona = sb => {
-    document.body.classList.toggle('sb', sb);
-    segMM.classList.toggle('on', !sb);
-    segSB.classList.toggle('on', sb);
-    applyCalcPersona(sb);
-    try { localStorage.setItem('iePersona', sb ? 'sb' : 'mm'); } catch (e) {}
+let persona = document.body.classList.contains('np') ? 'np' : document.body.classList.contains('sb') ? 'sb' : 'mm';
+const personaButtons = ['mm', 'sb', 'np'].map(value => ({value, el: document.getElementById('seg' + value.toUpperCase())})).filter(button => button.el);
+function setPersona(value, persist = true) {
+  persona = ['mm', 'sb', 'np'].includes(value) ? value : 'mm';
+  document.body.classList.toggle('sb', persona === 'sb');
+  document.body.classList.toggle('np', persona === 'np');
+  personaButtons.forEach(button => {
+    const selected = button.value === persona;
+    button.el.classList.toggle('on', selected);
+    button.el.setAttribute('aria-pressed', String(selected));
+  });
+  applyCalcPersona(persona);
+  if (persist) { try { localStorage.setItem('iePersona', persona); } catch (e) {} }
+  document.querySelectorAll('.acc-item.open').forEach(item => {
+    item.classList.remove('open');
+    item.querySelector('.acc-body').style.maxHeight = '0';
+    item.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
+  });
+  if (persist && !reduce) {
     document.body.classList.remove('switched');
     void document.body.offsetWidth;
     document.body.classList.add('switched');
-  };
-  segMM.addEventListener('click', () => setPersona(false));
-  segSB.addEventListener('click', () => setPersona(true));
+  }
 }
+setPersona(persona, false);
+personaButtons.forEach((button, index) => {
+  button.el.addEventListener('click', () => setPersona(button.value));
+  button.el.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % personaButtons.length;
+    if (event.key === 'ArrowLeft') next = (index + personaButtons.length - 1) % personaButtons.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = personaButtons.length - 1;
+    if (next !== undefined) { event.preventDefault(); personaButtons[next].el.focus(); setPersona(personaButtons[next].value); }
+  });
+});
 
 // challenges accordion: one open at a time
 document.querySelectorAll('.acc-head').forEach(head => head.addEventListener('click', () => {
   const item = head.parentElement, body = item.querySelector('.acc-body'), wasOpen = item.classList.contains('open');
   document.querySelectorAll('.acc-item.open').forEach(o => {
     o.classList.remove('open');
+    o.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
     o.querySelector('.acc-body').style.maxHeight = '0';
   });
   if (!wasOpen) {
     item.classList.add('open');
+    head.setAttribute('aria-expanded', 'true');
     body.style.maxHeight = body.scrollHeight + 'px';
   }
 }));
