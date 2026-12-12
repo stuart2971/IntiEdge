@@ -5,6 +5,14 @@ fully built and ships with the site. It stays dormant — showing a "coming soon
 state — until a Supabase project is connected. Follow these steps once the
 dedicated IntiEdge-owned Supabase account exists.
 
+## Categories and the Friday Insight starter
+
+The editor has a category field with suggestions from existing posts; authors can also type a new category. Categories use the existing excerpt convention (`Category - Summary`), so no new database column or migration is needed. Existing excerpts round-trip unchanged when their category and summary are unchanged. Public filters discover categories from published posts and search titles, summaries and body text in the browser.
+
+The optional Friday Insight starter suggests the next numbered title and formats the headline, story, optional Field Note, question, takeaway, optional hashtags and Shelly's signature. It confirms before replacing existing title/summary/body content. The visual editor remains available for other formats. Preview post reviews content without saving; new posts remain drafts until Published is selected.
+
+The separate review deployment injects `IE_ADMIN_PREVIEW = true` before loading `admin.js`. This mode reads published posts only, does not load an authenticated session, and blocks saves, deletes, image uploads and account changes. Never inject this flag into the production admin page. Review packaging is separate from `site/`; production authentication and RLS still govern actual publishing.
+
 ## 1. Create the project
 1. Sign in to the IntiEdge Supabase account and create a new project
    (suggested name `intiedge-insights`, region **Canada Central / ca-central-1**,

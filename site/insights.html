@@ -51,6 +51,12 @@
     <div class="block" id="insights">
       <p class="empty-state" id="insightsStatus" style="display:none"></p>
       <div class="post-full rv" id="insightsDetail" style="display:none"></div>
+      <form class="insights-tools" id="insightsTools" role="search" aria-label="Find insights" hidden>
+        <div class="field"><label for="insightsSearch">Search insights</label><input id="insightsSearch" type="search" placeholder="Search a topic, phrase or keyword" maxlength="200"></div>
+        <div class="field"><label for="insightsCategory">Category</label><select id="insightsCategory"><option value="">All categories</option></select></div>
+        <div class="field"><label for="insightsSort">Sort by date</label><select id="insightsSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+        <button class="mini" type="reset">Reset</button>
+      </form>
       <p class="insights-count" id="insightsCount" role="status"></p>
       <div class="insights-grid" id="insightsList"></div>
     </div>
@@ -67,6 +73,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <script src="insights-md.js"></script>
+<script src="insights-format.js"></script>
 <script src="insights.js"></script>
 </body>
 </html>

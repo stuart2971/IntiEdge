@@ -13,8 +13,19 @@
     return;
   }
 
-  var sb = window.supabase.createClient(url, key);
+  var previewOnly = window.IE_ADMIN_PREVIEW === true;
+  var format = window.IEInsightFormat;
+  var sb = window.supabase.createClient(url, key, { auth: { persistSession: !previewOnly, autoRefreshToken: !previewOnly, detectSessionInUrl: !previewOnly } });
   var editingId = null;
+  var originalExcerpt = '';
+  var nextNumber = 1;
+  var fCategory = document.getElementById('fCategory');
+  var categoryOptions = document.getElementById('categoryOptions');
+  var starter = document.getElementById('fridayStarter');
+  var starterStatus = document.getElementById('starterStatus');
+  var postPreview = document.getElementById('postPreview');
+  var starterFields = {};
+  ['Number', 'Headline', 'Story', 'Note', 'Question', 'Takeaway', 'Hashtags'].forEach(function (name) { starterFields[name.toLowerCase()] = document.getElementById('t' + name); });
 
   // ---- elements ----
   var loginForm = document.getElementById('loginForm');
@@ -88,6 +99,7 @@
 
   // ---- image upload (Supabase Storage bucket 'insights-images', public) ----
   fImage.addEventListener('change', function () {
+    if (previewOnly) { setEditorStatus('Uploads are disabled in this preview.', true); return; }
     var file = fImage.files && fImage.files[0];
     if (!file) return;
     if (!/^image\//.test(file.type)) { setEditorStatus('Please choose an image file.', true); fImage.value = ''; return; }
@@ -110,7 +122,11 @@
       });
   });
 
-  sb.auth.getSession().then(function (r) {
+  if (previewOnly) {
+    document.getElementById('previewNotice').hidden = false;
+    [signOutBtn, fPublished, fImage, pwNew, pwForm.querySelector('button'), postForm.querySelector('[type="submit"]')].forEach(function (el) { el.disabled = true; });
+    enterAdmin({ user: { email: 'Read-only editor preview' } });
+  } else sb.auth.getSession().then(function (r) {
     if (r.data.session) { enterAdmin(r.data.session); }
     else { loginView.style.display = 'block'; }
   });
@@ -118,6 +134,7 @@
   // ---- login ----
   loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (previewOnly) return;
     loginStatus.textContent = 'Signing in...';
     loginStatus.className = 'form-status';
     sb.auth.signInWithPassword({ email: loginEmail.value.trim(), password: loginPassword.value })
@@ -139,10 +156,17 @@
   // ---- list posts (author sees drafts + published via RLS) ----
   function loadPosts() {
     postsAdmin.innerHTML = '<p class="muted-note">Loading...</p>';
-    sb.from('posts').select('id,title,published,created_at').order('created_at', { ascending: false })
+    var query = sb.from('posts').select('id,title,excerpt,published,created_at');
+    if (previewOnly) query = query.eq('published', true);
+    query.order('created_at', { ascending: false })
       .then(function (res) {
         if (res.error) { postsAdmin.innerHTML = '<p class="form-status err">Could not load posts: ' + escapeText(res.error.message) + '</p>'; return; }
         var rows = res.data || [];
+        var previousNumber = nextNumber;
+        nextNumber = rows.reduce(function (n, p) { var m = p.title.match(/#(\d+)/); return m ? Math.max(n, Number(m[1]) + 1) : n; }, 1);
+        if (!editingId && (!starterFields.number.value || starterFields.number.value === String(previousNumber))) starterFields.number.value = nextNumber;
+        var names = Object.keys(format.categories).concat(rows.map(function (p) { return format.splitExcerpt(p.excerpt).category; })).filter(Boolean);
+        categoryOptions.innerHTML = Array.from(new Set(names)).sort().map(function (name) { return '<option>' + escapeText(name) + '</option>'; }).join('');
         if (!rows.length) { postsAdmin.innerHTML = '<p class="muted-note">No posts yet. Write your first insight above.</p>'; return; }
         postsAdmin.innerHTML = rows.map(function (p) {
           return '<div class="post-row" data-id="' + p.id + '">' +
@@ -150,7 +174,7 @@
             '<span class="pr-meta">' + fmtDate(p.created_at) + ' &middot; ' +
             (p.published ? '<span class="pill-on">Published</span>' : '<span class="pill-off">Draft</span>') + '</span></div>' +
             '<div class="pr-actions"><button type="button" class="mini" data-act="edit">Edit</button>' +
-            '<button type="button" class="mini danger" data-act="del">Delete</button></div></div>';
+            (previewOnly ? '' : '<button type="button" class="mini danger" data-act="del">Delete</button>') + '</div></div>';
         }).join('');
       });
   }
@@ -169,18 +193,24 @@
       var p = res.data;
       editingId = p.id;
       fTitle.value = p.title || '';
-      fExcerpt.value = p.excerpt || '';
+      originalExcerpt = p.excerpt || '';
+      var parts = format.splitExcerpt(originalExcerpt);
+      fCategory.value = parts.category;
+      fExcerpt.value = parts.summary;
       fDate.value = p.created_at ? String(p.created_at).slice(0, 10) : '';
       setEditorHtml(bodyToHtml(p.body));
       fPublished.checked = !!p.published;
       formTitle.textContent = 'Edit post';
       resetBtn.style.display = '';
+      starter.open = false;
+      postPreview.hidden = true;
       setEditorStatus('');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
   function del(id) {
+    if (previewOnly) return;
     if (!window.confirm('Delete this post? This cannot be undone.')) return;
     sb.from('posts').delete().eq('id', id).then(function (res) {
       if (res.error) { window.alert('Delete failed: ' + res.error.message); return; }
@@ -192,11 +222,12 @@
   // ---- save (insert or update) ----
   postForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (previewOnly) { saveStatus.textContent = 'Saving is disabled in this preview. Use Preview post to review your writing.'; return; }
     var title = fTitle.value.trim();
     if (!title) { saveStatus.textContent = 'A title is required.'; saveStatus.className = 'form-status err'; return; }
     var record = {
       title: title,
-      excerpt: fExcerpt.value.trim() || null,
+      excerpt: format.excerpt(fCategory.value, fExcerpt.value, originalExcerpt) || null,
       body: getEditorHtml(),
       published: fPublished.checked,
       updated_at: new Date().toISOString()
@@ -223,7 +254,11 @@
 
   function resetForm() {
     editingId = null;
+    originalExcerpt = '';
     postForm.reset();
+    starterFields.number.value = nextNumber;
+    starterStatus.textContent = '';
+    postPreview.hidden = true;
     setEditorHtml('');
     formTitle.textContent = 'New post';
     resetBtn.style.display = 'none';
@@ -231,9 +266,34 @@
   }
   resetBtn.addEventListener('click', resetForm);
 
+  document.getElementById('applyStarter').addEventListener('click', function () {
+    var values = { category: fCategory.value.trim() };
+    Object.keys(starterFields).forEach(function (name) { values[name] = starterFields[name].value.trim(); });
+    if (!values.category || !/^[1-9]\d*$/.test(values.number) || !values.headline || !values.story || !values.question || !values.takeaway) {
+      starterStatus.textContent = 'Add a category, whole insight number, headline, story, question and takeaway.';
+      starterStatus.className = 'form-status err'; return;
+    }
+    if ((getEditorHtml() || fTitle.value.trim() || fExcerpt.value.trim()) && !window.confirm('Replace the current title, summary and body with this Friday Insight? Your current edits will be replaced.')) return;
+    fTitle.value = 'IntiEdge Friday Insight #' + values.number.padStart(3, '0');
+    fExcerpt.value = values.headline;
+    setEditorHtml(format.friday(values));
+    postPreview.hidden = true;
+    starterStatus.textContent = 'Format applied. Review the body below, choose the date, then preview before saving.';
+    starterStatus.className = 'form-status ok';
+  });
+
+  document.getElementById('previewPost').addEventListener('click', function () {
+    var safe = window.DOMPurify.sanitize(getEditorHtml());
+    postPreview.innerHTML = '<p class="muted-note">Post preview</p><h1>' + escapeText(fTitle.value || 'Untitled insight') + '</h1>' +
+      '<p class="post-category">' + escapeText(fCategory.value) + '</p><div class="post-body">' + safe + '</div>';
+    postPreview.hidden = false;
+    postPreview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   // ---- change password ----
   pwForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (previewOnly) return;
     if ((pwNew.value || '').length < 8) { pwStatus.textContent = 'Use at least 8 characters.'; pwStatus.className = 'form-status err'; return; }
     pwStatus.textContent = 'Updating...';
     pwStatus.className = 'form-status';
@@ -247,6 +307,7 @@
 
   // ---- sign out ----
   signOutBtn.addEventListener('click', function () {
+    if (previewOnly) return;
     sb.auth.signOut().then(function () { location.reload(); });
   });
 })();

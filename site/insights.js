@@ -5,6 +5,12 @@
   var statusEl = document.getElementById('insightsStatus');
   var listEl = document.getElementById('insightsList');
   var detailEl = document.getElementById('insightsDetail');
+  var toolsEl = document.getElementById('insightsTools');
+  var searchEl = document.getElementById('insightsSearch');
+  var categoryEl = document.getElementById('insightsCategory');
+  var sortEl = document.getElementById('insightsSort');
+  var format = window.IEInsightFormat;
+  var posts = [];
 
   var url = window.IE_SUPABASE_URL, key = window.IE_SUPABASE_ANON_KEY;
 
@@ -60,25 +66,59 @@
 
   function loadList() {
     sb.from('posts')
-      .select('id,title,excerpt,created_at')
+      .select('id,title,excerpt,body,created_at')
       .eq('published', true)
       .order('created_at', { ascending: false })
       .then(function (res) {
         if (res.error) { setStatus('Insights are temporarily unavailable. Please try again later.'); return; }
         var rows = res.data || [];
-        var countEl = document.getElementById('insightsCount');
-        if (countEl) countEl.textContent = rows.length ? rows.length + ' published insight' + (rows.length === 1 ? '' : 's') + ' · Newest first' : '';
         if (!rows.length) { setStatus('No insights published yet. Check back soon.'); return; }
-        listEl.innerHTML = rows.map(function (p) {
+        posts = rows.map(function (p) {
+          var parts = format.splitExcerpt(p.excerpt);
+          p.category = parts.category;
+          p.summary = parts.summary;
+          p.searchText = format.normalize([p.title, p.excerpt, format.plainText(p.body)].join(' '));
+          return p;
+        });
+        var categories = Array.from(new Set(posts.map(function (p) { return p.category; }).filter(Boolean))).sort();
+        categoryEl.innerHTML = '<option value="">All categories</option>' + categories.map(function (c) {
+          return '<option value="' + escapeText(c).replace(/"/g, '&quot;') + '">' + escapeText(c) + '</option>';
+        }).join('') + (posts.some(function (p) { return !p.category; }) ? '<option value="__none">Uncategorized</option>' : '');
+        toolsEl.hidden = false;
+        renderList();
+      }).catch(function () { setStatus('Insights are temporarily unavailable. Please try again later.'); });
+  }
+
+  function renderList() {
+    var words = format.normalize(searchEl.value).split(' ').filter(Boolean);
+    var rows = posts.filter(function (p) {
+      return (!categoryEl.value || (categoryEl.value === '__none' ? !p.category : p.category === categoryEl.value)) &&
+        words.every(function (word) { return p.searchText.indexOf(word) !== -1; });
+    }).sort(function (a, b) {
+      return (new Date(a.created_at) - new Date(b.created_at)) * (sortEl.value === 'oldest' ? 1 : -1) || a.title.localeCompare(b.title);
+    });
+    document.getElementById('insightsCount').textContent = rows.length + ' of ' + posts.length + ' insights · ' + (sortEl.value === 'oldest' ? 'Oldest first' : 'Newest first');
+    statusEl.style.display = 'none';
+    if (!rows.length) setStatus('No insights match your search. Try another keyword or reset the filters.');
+    listEl.innerHTML = rows.map(function (p) {
           return '<a class="post-card" href="insights.html?post=' + encodeURIComponent(p.id) + '">' +
             '<div class="date">' + fmtDate(p.created_at) + '</div>' +
+            (p.category ? '<span class="post-category">' + escapeText(p.category) + '</span>' : '') +
             '<h3>' + escapeText(p.title) + '</h3>' +
-            (p.excerpt ? '<p>' + escapeText(p.excerpt) + '</p>' : '') +
+            (p.summary ? '<p>' + escapeText(p.summary) + '</p>' : '') +
             '<span class="more">Read more</span></a>';
         }).join('');
         listEl.style.display = '';
-      });
   }
+  toolsEl.addEventListener('submit', function (e) { e.preventDefault(); });
+  searchEl.addEventListener('input', renderList);
+  categoryEl.addEventListener('change', renderList);
+  sortEl.addEventListener('change', renderList);
+  toolsEl.addEventListener('reset', function (e) {
+    e.preventDefault();
+    searchEl.value = ''; categoryEl.value = ''; sortEl.value = 'newest';
+    renderList();
+  });
 
   function loadDetail(id) {
     listEl.style.display = 'none';

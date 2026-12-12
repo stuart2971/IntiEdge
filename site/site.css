@@ -596,6 +596,25 @@ body.ins.post-view .hero h1,body.ins.post-view .hero p{display:none}
 .hero-home .np-only .btn{margin-top:0}
 body.home.np .ch-hint,body.home.np #challenges .lede{display:none}
 .insights-count{font-size:15px;color:var(--muted);margin:0 0 16px}
+.insights-tools{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(180px,1fr) minmax(140px,.65fr) auto;gap:16px;align-items:end;padding:20px;background:var(--mist);border:1px solid var(--line);border-radius:8px;margin-bottom:20px}
+.insights-tools[hidden]{display:none}
+.insights-tools .field{margin:0;min-width:0}
+.insights-tools .field label{font-size:14px}
+.insights-tools input,.insights-tools select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%;min-width:0;height:48px}
+.insights-tools .mini{height:48px}
+.insights-tools :is(input,select,button):focus-visible,.friday-starter summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.post-category{display:block;color:var(--navy);font-size:13px;font-weight:600;margin-top:10px;overflow-wrap:anywhere}
+.friday-starter{border:1px solid var(--line);border-radius:8px;background:var(--mist);padding:18px;margin-bottom:24px}
+.friday-starter summary{font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);cursor:pointer}
+.friday-starter > p{margin:16px 0}
+.friday-starter .field{margin-bottom:18px}
+.friday-starter textarea{min-height:90px;background:#fff}
+.starter-grid{display:grid;grid-template-columns:130px 1fr;gap:16px}
+.preview-notice{padding:18px;background:#fff3cc;border:1px solid #b79642;border-radius:8px;color:var(--navy);margin-top:20px}
+.admin-post-preview{margin-top:30px;border-top:1px solid var(--line);padding-top:24px;overflow-wrap:anywhere}
+.admin button:disabled,.admin input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:1100px){.insights-tools{grid-template-columns:1fr 1fr}.insights-tools .field:first-child{grid-column:1/-1}.insights-tools .mini{grid-column:1/-1;justify-self:start}}
+@media(max-width:500px){.insights-tools,.starter-grid{grid-template-columns:1fr}.insights-tools{padding:16px}.insights-tools .field:first-child{grid-column:auto}}
 .case-note{font-size:15.5px;color:var(--muted);padding:22px 30px;border-top:1px solid var(--line)}
 .case-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin:20px 0}
 .case-metrics b{display:block;font-family:Montserrat,sans-serif;font-size:27px;color:var(--navy);line-height:1.2}
