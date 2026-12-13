@@ -59,7 +59,7 @@
   get('deckFile').addEventListener('change',async function () {
     var file=this.files && this.files[0];if(!file)return;
     try {
-      if(file.size>100000)throw new Error('Choose a deck draft smaller than 100 KB.');
+      if(file.size>256000)throw new Error('Choose a deck draft smaller than 250 KB.');
       var next=engine.validate(JSON.parse(await file.text()));
       if (changed.has(next.format) && !window.confirm('Replace the unsaved '+engine.format(next.format).name+' with this opened draft? Save that format first if you need it.'))return;
       drafts[current.format]=current;current=next;drafts[next.format]=next;active=0;changed.delete(next.format);renderFields();status('Draft opened. Your changes will appear in the preview as you type.');
