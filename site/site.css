@@ -366,7 +366,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   aside .foot{grid-column:1 / -1;display:none;margin-top:24px;padding-top:0}
   aside.open nav{display:flex}
   aside.open .foot{display:block}
+  aside.open{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
   .block{padding:28px 18px}
+  .block[id]{scroll-margin-top:80px}
   /* full-width text on mobile, so use an even blue veil (text is white here too)
      and anchor the image bottom-right so the arrow stays in frame */
   .hero-home{padding-top:32px;padding-bottom:0;
@@ -504,6 +506,7 @@ body.ins.post-view .hero h1,body.ins.post-view .hero p{display:none}
 .post-card h3{font-family:Montserrat,sans-serif;font-weight:700;color:var(--navy);font-size:21px;line-height:1.25;margin-top:12px}
 .post-card p{color:var(--muted);font-size:16px;margin-top:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .post-card .more{display:inline-block;margin-top:16px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15.5px;color:var(--navy);border-bottom:2px solid var(--blue);padding-bottom:2px}
+.post-card:focus-visible,.btn:focus-visible,.more:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .empty-state{color:var(--muted);font-size:18.5px;padding:8px 0}
 
 .post-full{max-width:760px}

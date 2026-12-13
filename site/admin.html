@@ -115,7 +115,7 @@
           <button type="submit" class="btn">Save post</button>
           <button type="button" class="mini" id="previewPost">Preview post</button>
           <button type="button" class="mini" id="resetBtn" style="display:none">Cancel edit</button>
-          <span class="form-status" id="saveStatus"></span>
+          <span class="form-status" id="saveStatus" role="status" aria-live="polite"></span>
         </div>
 
             <section class="post-full admin-post-preview" id="postPreview" aria-label="Post preview" hidden></section>
@@ -123,6 +123,7 @@
         </form>
         <section id="postsPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabPosts" hidden>
           <h2 id="postsHeading" tabindex="-1">Your posts</h2>
+          <p id="postsStatus" class="muted-note" role="status" aria-live="polite"></p>
           <p class="admin-panel-intro">Choose a post to open it in the editor. Published posts are visible on the Insights page; drafts stay private.</p>
           <div id="postsAdmin"></div>
         </section>

@@ -4,7 +4,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold: .15});
+  }), {threshold: .01});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 } else {
   document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
@@ -14,11 +14,22 @@ if (!reduce) {
 const aside = document.querySelector('aside');
 const navToggle = document.querySelector('.nav-toggle');
 if (aside && navToggle) {
+  const closeMenu = () => {
+    aside.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+  };
   navToggle.addEventListener('click', () => {
     const open = aside.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && aside.classList.contains('open')) {
+      closeMenu(); navToggle.focus();
+    }
+  });
+  aside.querySelectorAll('nav a').forEach(link => link.addEventListener('click', closeMenu));
 }
 
 // adaptive calculator (present on Home and AI Enablement)
@@ -107,6 +118,11 @@ document.querySelectorAll('.acc-head').forEach(head => head.addEventListener('cl
     body.style.maxHeight = body.scrollHeight + 'px';
   }
 }));
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.acc-item.open .acc-body').forEach(body => {
+    body.style.maxHeight = body.scrollHeight + 'px';
+  });
+});
 
 // node-line draw (timeline and bridge rows)
 document.querySelectorAll('.how-grid').forEach(grid => {
@@ -142,7 +158,10 @@ if (cForm) {
   updateCount();
 
   // clear a field's error state as soon as the user fixes it
-  [name, email, body].forEach(el => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
+  [name, email, body].forEach(el => el.addEventListener('input', () => {
+    el.closest('.field').classList.remove('invalid');
+    el.removeAttribute('aria-invalid');
+  }));
 
   cForm.addEventListener('submit', async e => {
     e.preventDefault();
@@ -155,6 +174,7 @@ if (cForm) {
     let firstBad = null;
     checks.forEach(([el, ok]) => {
       el.closest('.field').classList.toggle('invalid', !ok);
+      el.setAttribute('aria-invalid', String(!ok));
       if (!ok && !firstBad) firstBad = el;
     });
     if (firstBad) { firstBad.focus(); return; }

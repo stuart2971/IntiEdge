@@ -50,6 +50,9 @@
   var pwNew = document.getElementById('pwNew');
   var pwStatus = document.getElementById('pwStatus');
   var signOutBtn = document.getElementById('signOutBtn');
+  var saveButton = postForm.querySelector('[type="submit"]');
+  var saving = false;
+  var savedEditorState;
 
   // Task navigation only changes the view; it never resets written content.
   var taskNames = ['editor', 'starter', 'posts', 'account'];
@@ -120,6 +123,9 @@
       }
     }
   });
+  quill.root.setAttribute('role', 'textbox');
+  quill.root.setAttribute('aria-label', 'Post body');
+  quill.root.setAttribute('aria-multiline', 'true');
 
   // New posts are stored as HTML. Posts written earlier in Markdown are upgraded
   // to HTML the first time they are opened for editing.
@@ -140,6 +146,15 @@
     // public page from wrapping lines; store normal spaces instead.
     return html.replace(/&nbsp;| /g, ' ');
   }
+  function editorState() {
+    return JSON.stringify([fTitle.value, fExcerpt.value, fCategory.value, fDate.value, fPublished.checked, getEditorHtml()]);
+  }
+  function editorChanged() { return editorState() !== savedEditorState; }
+  savedEditorState = editorState();
+  window.addEventListener('beforeunload', function (e) {
+    var starterChanged = Object.keys(starterFields).some(function (name) { return name !== 'number' && starterFields[name].value.trim(); });
+    if (editorChanged() || starterChanged) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   // ---- image upload (Supabase Storage bucket 'insights-images', public) ----
   fImage.addEventListener('change', function () {
@@ -232,8 +247,11 @@
   });
 
   function startEdit(id) {
+    if (editorChanged() && !window.confirm('Open this post and replace your unsaved editor changes?')) return;
+    document.getElementById('postsStatus').textContent = 'Opening post...';
     sb.from('posts').select('*').eq('id', id).single().then(function (res) {
-      if (res.error || !res.data) { return; }
+      if (res.error || !res.data) { document.getElementById('postsStatus').textContent = 'Could not open this post. Please try again.'; return; }
+      document.getElementById('postsStatus').textContent = '';
       var p = res.data;
       editingId = p.id;
       fTitle.value = p.title || '';
@@ -250,9 +268,10 @@
       resetBtn.style.display = '';
       postPreview.hidden = true;
       setEditorStatus('');
+      savedEditorState = editorState();
       showTask('editor', true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }).catch(function () { document.getElementById('postsStatus').textContent = 'Could not open this post. Please try again.'; });
   }
 
   function del(id) {
@@ -270,6 +289,7 @@
     e.preventDefault();
     if (activeTask === 'starter') { document.getElementById('applyStarter').click(); return; }
     if (previewOnly) { saveStatus.textContent = 'Saving is disabled in this preview. Use Preview post to review your writing.'; return; }
+    if (saving) return;
     var title = fTitle.value.trim();
     if (!title) { saveStatus.textContent = 'A title is required.'; saveStatus.className = 'form-status err'; return; }
     var record = {
@@ -287,6 +307,7 @@
     }
     saveStatus.textContent = 'Saving...';
     saveStatus.className = 'form-status';
+    saving = true; saveButton.disabled = true;
     var op = editingId
       ? sb.from('posts').update(record).eq('id', editingId)
       : sb.from('posts').insert(record);
@@ -296,7 +317,10 @@
       saveStatus.className = 'form-status ok';
       resetForm();
       loadPosts();
-    });
+    }).catch(function () {
+      saveStatus.textContent = 'Could not confirm the save. Check Your posts before trying again.';
+      saveStatus.className = 'form-status err';
+    }).finally(function () { saving = false; saveButton.disabled = previewOnly; });
   });
 
   function resetForm() {
@@ -312,6 +336,7 @@
     document.getElementById('starterEditNotice').hidden = true;
     resetBtn.style.display = 'none';
     setEditorStatus('');
+    savedEditorState = editorState();
   }
   resetBtn.addEventListener('click', resetForm);
 

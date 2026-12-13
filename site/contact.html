@@ -47,13 +47,14 @@
       <div class="kicker rv">Contact</div>
       <h1 class="rv">Let's start <span>the conversation</span>.</h1>
       <p class="rv" style="margin-top:24px">Let's discuss your current challenges, priorities, and opportunities for improvement. The first conversation is always complimentary. No obligation. No pressure. Just a practical discussion about your business and how <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> may be able to help.</p>
-      <a class="btn rv" href="mailto:shelly@intiedge.com?subject=Discovery%20Call%20Request" style="margin-top:34px">Book a Discovery Call</a>
+      <a class="btn rv" href="#schedule" style="margin-top:34px">Book a Discovery Call</a>
     </div>
 
     <div class="block" id="schedule">
       <h2 class="rv">Schedule a call</h2>
       <p class="lede rv">Pick a time that works for you and Shelly will meet you there. Thirty minutes, complimentary, no obligation.</p>
       <div class="calendly-inline-widget" data-url="https://calendly.com/shelly-intiedge/intro-call?hide_gdpr_banner=1&amp;primary_color=148eea" style="min-width:0;width:100%;height:700px"></div>
+      <p class="form-note">Calendar not loading? <a class="more" href="https://calendly.com/shelly-intiedge/intro-call" target="_blank" rel="noopener">Open the booking calendar</a> or <a class="more" href="mailto:shelly@intiedge.com">email Shelly</a>.</p>
     </div>
 
     <div class="block" id="message">
@@ -63,13 +64,13 @@
         <div class="grid2">
           <div class="field">
             <label for="cfName">Name <span class="req">*</span></label>
-            <input type="text" id="cfName" name="name" autocomplete="name" required>
-            <span class="err">Please enter your name.</span>
+            <input type="text" id="cfName" name="name" autocomplete="name" aria-describedby="cfNameError" required>
+            <span class="err" id="cfNameError">Please enter your name.</span>
           </div>
           <div class="field">
             <label for="cfEmail">Email <span class="req">*</span></label>
-            <input type="email" id="cfEmail" name="email" autocomplete="email" required>
-            <span class="err">Please enter a valid email address.</span>
+            <input type="email" id="cfEmail" name="email" autocomplete="email" aria-describedby="cfEmailError" required>
+            <span class="err" id="cfEmailError">Please enter a valid email address.</span>
           </div>
         </div>
         <div class="field">
@@ -77,12 +78,12 @@
             <label for="cfBody">Message <span class="req">*</span></label>
             <span class="count" id="cfCount">0 / 1000</span>
           </div>
-          <textarea id="cfBody" name="body" rows="6" maxlength="1000" required></textarea>
-          <span class="err">Please enter a message (up to 1000 characters).</span>
+          <textarea id="cfBody" name="body" rows="6" maxlength="1000" aria-describedby="cfCount cfBodyError" required></textarea>
+          <span class="err" id="cfBodyError">Please enter a message (up to 1000 characters).</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn">Send message</button>
-          <span class="form-status" id="cfStatus">Opening your email app&hellip;</span>
+          <span class="form-status" id="cfStatus" role="status" aria-live="polite" aria-atomic="true"></span>
         </div>
         <p class="form-note">Your message goes straight to Shelly's inbox. Prefer to write it yourself? Email <a href="mailto:shelly@intiedge.com">shelly@intiedge.com</a> directly.</p>
       </form>
