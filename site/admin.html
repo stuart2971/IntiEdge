@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin-studio.css">
 </head>
 <body class="admin">
 
@@ -55,6 +56,8 @@
           <button type="button" id="tabEditor" role="tab" aria-controls="editorPanel" aria-selected="true" tabindex="0">New post</button>
           <button type="button" id="tabStarter" role="tab" aria-controls="starterPanel" aria-selected="false" tabindex="-1">Friday Insight starter</button>
           <button type="button" id="tabPosts" role="tab" aria-controls="postsPanel" aria-selected="false" tabindex="-1">Your posts</button>
+          <button type="button" id="tabDecks" role="tab" aria-controls="decksPanel" aria-selected="false" tabindex="-1">Slide deck maker</button>
+          <button type="button" id="tabResearch" role="tab" aria-controls="researchPanel" aria-selected="false" tabindex="-1">Research &amp; ideas</button>
           <button type="button" id="tabAccount" role="tab" aria-controls="accountPanel" aria-selected="false" tabindex="-1">Account</button>
         </div>
         <a class="admin-site-link" href="insights.html">View public Insights &rarr;</a>
@@ -127,6 +130,41 @@
           <p class="admin-panel-intro">Choose a post to open it in the editor. Published posts are visible on the Insights page; drafts stay private.</p>
           <div id="postsAdmin"></div>
         </section>
+        <section id="decksPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabDecks" hidden>
+          <div class="studio-heading"><div><p class="studio-eyebrow">IntiEdge studio</p><h2 id="decksHeading" tabindex="-1">Slide deck maker</h2></div><span class="studio-badge">10 guided formats</span></div>
+          <p class="admin-panel-intro">Choose a format, add your information and watch your slides take shape. Everything you type stays in this browser tab until you download it.</p>
+          <div class="deck-workspace">
+            <form id="deckForm" class="deck-inputs" novalidate>
+              <div class="field"><label for="deckFormat">What are you making?</label><select id="deckFormat"></select><p class="studio-help" id="deckFormatHelp"></p></div>
+              <div class="field"><label for="deckTitle">Presentation title</label><input id="deckTitle" maxlength="180" placeholder="Give your presentation a title"></div>
+              <div class="studio-field-pair"><div class="field"><label for="deckPresenter">Presenter</label><input id="deckPresenter" maxlength="100" value="Shelly Moffat"></div><div class="field"><label for="deckDate">Date or reporting period</label><input id="deckDate" maxlength="80" placeholder="e.g. Q1 2027"></div></div>
+              <div class="field"><label for="deckAudience">Audience <span class="muted-note">(optional)</span></label><input id="deckAudience" maxlength="100" placeholder="e.g. Board of directors"></div>
+              <div class="field"><label for="deckTheme">Slide style</label><select id="deckTheme"><option value="navy">IntiEdge navy</option><option value="teal">IntiEdge teal</option><option value="light">Clean white</option></select></div>
+              <div class="deck-section-label"><h3>Your story</h3><span class="studio-help">One point per line</span></div>
+              <div id="deckSections"></div>
+            </form>
+            <div class="deck-preview">
+              <div class="deck-preview-top"><h3>Live preview</h3><span id="deckCount" class="studio-help" role="status" aria-live="polite"></span></div>
+              <div id="deckCanvas" class="deck-canvas" aria-label="Current slide preview"></div>
+              <div class="deck-controls"><button type="button" class="mini" id="deckPrevious" aria-label="Previous slide">&larr;</button><span id="deckPosition" aria-live="polite"></span><button type="button" class="mini" id="deckNext" aria-label="Next slide">&rarr;</button></div>
+              <div id="deckThumbnails" class="deck-thumbnails" aria-label="Choose a slide"></div>
+              <p class="studio-help" id="deckPreviewHint">Guides appear in empty slides. Downloads include only your content. Longer sections continue onto another slide.</p>
+              <div class="deck-actions"><button type="button" class="btn" id="deckPowerPoint">Download PowerPoint</button><button type="button" class="mini" id="deckPrint">Print / save PDF</button></div>
+              <div class="deck-file-actions"><button type="button" class="mini" id="deckSave">Save editable draft</button><button type="button" class="mini" id="deckOpen">Open draft</button><button type="button" class="mini" id="deckReset">Start fresh</button><input type="file" id="deckFile" accept=".json,application/json" hidden></div>
+              <p class="studio-help">Save a draft to keep your work for next time. Draft files stay on your computer.</p>
+              <p id="deckStatus" class="studio-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+        <section id="researchPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabResearch" hidden>
+          <div class="studio-heading"><div><p class="studio-eyebrow">Fresh perspective</p><h2 id="researchHeading" tabindex="-1">Research &amp; ideas</h2></div><button type="button" class="mini" id="researchRefresh">Refresh sources</button></div>
+          <p class="admin-panel-intro">Explore free, original sources for your next Insight or presentation. Open an article, then add your own experience and point of view.</p>
+          <div class="research-tools"><div class="field"><label for="researchSearch">Search articles</label><input type="search" id="researchSearch" placeholder="e.g. productivity, funding, leadership"></div><div class="field"><label for="researchTopic">Topic</label><select id="researchTopic"><option value="">All topics</option><option>Finance &amp; strategy</option><option>Operations &amp; value creation</option><option>Leadership</option><option>Not-for-profit</option></select></div><div class="field"><label for="researchSource">Source</label><select id="researchSource"><option value="">All sources</option></select></div></div>
+          <p id="researchStatus" class="studio-status" role="status" aria-live="polite">Open this tab to load the latest source updates.</p>
+          <div id="researchArticles" class="research-articles"></div>
+          <details class="research-library"><summary>More free sources to explore</summary><div id="researchResources"></div></details>
+          <p class="studio-help">Source headlines link to the original publisher. Research stays here until you choose what to write; nothing is posted automatically.</p>
+        </section>
         <section id="accountPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabAccount" hidden>
           <h2 id="accountHeading" tabindex="-1">Account</h2>
           <p class="admin-panel-intro">Update your password. Use Sign out above when you are finished.</p>
@@ -154,5 +192,9 @@
 <script src="insights-md.js"></script>
 <script src="insights-format.js"></script>
 <script src="admin.js"></script>
+<script src="deck-engine.js"></script>
+<script src="deck-export.js"></script>
+<script src="admin-decks.js"></script>
+<script src="admin-research.js"></script>
 </body>
 </html>

@@ -55,13 +55,13 @@
   var savedEditorState;
 
   // Task navigation only changes the view; it never resets written content.
-  var taskNames = ['editor', 'starter', 'posts', 'account'];
+  var taskNames = ['editor', 'starter', 'posts', 'decks', 'research', 'account'];
   var activeTask = 'editor';
   var tabList = document.getElementById('adminTabs');
   function taskTab(name) { return document.getElementById('tab' + name.charAt(0).toUpperCase() + name.slice(1)); }
   function showTask(name, focusPanel) {
     activeTask = name;
-    tCategory.value = fCategory.value;
+    if (!tCategory.dataset.researchCategory) tCategory.value = fCategory.value;
     taskNames.forEach(function (task) {
       var selected = task === name;
       taskTab(task).setAttribute('aria-selected', String(selected));
@@ -69,6 +69,8 @@
       document.getElementById(task + 'Panel').hidden = !selected;
     });
     postForm.hidden = name !== 'editor' && name !== 'starter';
+    document.body.classList.toggle('admin-studio-wide', name === 'decks');
+    if (name === 'research' && window.ieLoadResearch) window.ieLoadResearch();
     if (focusPanel) {
       var heading = document.getElementById(name === 'editor' ? 'formTitle' : name + 'Heading');
       heading.focus({ preventScroll: true });
@@ -89,7 +91,21 @@
     });
   });
   fCategory.addEventListener('input', function () { tCategory.value = fCategory.value; });
-  tCategory.addEventListener('input', function () { fCategory.value = tCategory.value; });
+  tCategory.addEventListener('input', function () { if (!tCategory.dataset.researchCategory) fCategory.value = tCategory.value; });
+  document.addEventListener('ie:research-idea', function (e) {
+    var idea = e.detail;
+    if (!idea) return;
+    var hasWriting = Object.keys(starterFields).some(function (name) { return name !== 'number' && starterFields[name].value.trim(); });
+    if (hasWriting && !window.confirm('Replace the Friday starter with this research prompt? Your separate post editor will stay as it is.')) return;
+    var categories = {'Finance & strategy':'Finance & Strategy','Operations & value creation':'Finance & Operations','Leadership':'Leadership','Not-for-profit':'Not-for-Profit'};
+    Object.keys(starterFields).forEach(function (name) { if (name !== 'number') starterFields[name].value = ''; });
+    starterFields.story.value = idea.angle + '\n\nResearch note: ' + idea.title + '\nSource: ' + idea.source + ', ' + idea.date + '\n' + idea.url;
+    starterFields.question.value = 'What does this mean for the leaders and organizations you work with?';
+    showTask('starter', true);
+    tCategory.value = categories[idea.topic] || 'Leadership';
+    tCategory.dataset.researchCategory = 'true';
+    starterStatus.textContent = 'Source note added. Write your own headline and perspective, then review before continuing to the editor.';
+  });
   if (window.matchMedia) {
     var compactNav = window.matchMedia('(max-width:800px)');
     function orientTabs() { tabList.setAttribute('aria-orientation', compactNav.matches ? 'horizontal' : 'vertical'); }
@@ -327,6 +343,7 @@
     editingId = null;
     originalExcerpt = '';
     postForm.reset();
+    delete tCategory.dataset.researchCategory;
     starterFields.number.value = nextNumber;
     starterStatus.textContent = '';
     postPreview.hidden = true;
@@ -341,13 +358,15 @@
   resetBtn.addEventListener('click', resetForm);
 
   document.getElementById('applyStarter').addEventListener('click', function () {
-    var values = { category: fCategory.value.trim() };
+    var values = { category: tCategory.dataset.researchCategory ? tCategory.value.trim() : fCategory.value.trim() };
     Object.keys(starterFields).forEach(function (name) { values[name] = starterFields[name].value.trim(); });
     if (!values.category || !/^[1-9]\d*$/.test(values.number) || !values.headline || !values.story || !values.question || !values.takeaway) {
       starterStatus.textContent = 'Add a category, whole insight number, headline, story, question and takeaway.';
       starterStatus.className = 'form-status err'; return;
     }
     if ((getEditorHtml() || fTitle.value.trim() || fExcerpt.value.trim()) && !window.confirm('Replace the current title, summary and body with this Friday Insight? Your current edits will be replaced.')) return;
+    fCategory.value = tCategory.value = values.category;
+    delete tCategory.dataset.researchCategory;
     fTitle.value = 'IntiEdge Friday Insight #' + values.number.padStart(3, '0');
     fExcerpt.value = values.headline;
     setEditorHtml(format.friday(values));
