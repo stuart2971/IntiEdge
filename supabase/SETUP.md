@@ -11,6 +11,8 @@ The editor has a category field with suggestions from existing posts; authors ca
 
 The optional Friday Insight starter suggests the next numbered title and formats the headline, story, optional Field Note, question, takeaway, optional hashtags and Shelly's signature. It confirms before replacing existing title/summary/body content. The visual editor remains available for other formats. Preview post reviews content without saving; new posts remain drafts until Published is selected.
 
+Admin tasks appear as left-side tabs on desktop and a compact menu above the workspace on mobile: New post/Edit post, Friday Insight starter, Your posts and Account. Switching tasks preserves writing; Continue to editor applies the Friday format and opens the editor. Editing an existing post opens its editing panel. Arrow keys, Home and End also navigate tasks.
+
 The separate review deployment injects `IE_ADMIN_PREVIEW = true` before loading `admin.js`. This mode reads published posts only, does not load an authenticated session, and blocks saves, deletes, image uploads and account changes. Never inject this flag into the production admin page. Review packaging is separate from `site/`; production authentication and RLS still govern actual publishing.
 
 ## 1. Create the project

@@ -20,8 +20,8 @@
   var originalExcerpt = '';
   var nextNumber = 1;
   var fCategory = document.getElementById('fCategory');
+  var tCategory = document.getElementById('tCategory');
   var categoryOptions = document.getElementById('categoryOptions');
-  var starter = document.getElementById('fridayStarter');
   var starterStatus = document.getElementById('starterStatus');
   var postPreview = document.getElementById('postPreview');
   var starterFields = {};
@@ -50,6 +50,50 @@
   var pwNew = document.getElementById('pwNew');
   var pwStatus = document.getElementById('pwStatus');
   var signOutBtn = document.getElementById('signOutBtn');
+
+  // Task navigation only changes the view; it never resets written content.
+  var taskNames = ['editor', 'starter', 'posts', 'account'];
+  var activeTask = 'editor';
+  var tabList = document.getElementById('adminTabs');
+  function taskTab(name) { return document.getElementById('tab' + name.charAt(0).toUpperCase() + name.slice(1)); }
+  function showTask(name, focusPanel) {
+    activeTask = name;
+    tCategory.value = fCategory.value;
+    taskNames.forEach(function (task) {
+      var selected = task === name;
+      taskTab(task).setAttribute('aria-selected', String(selected));
+      taskTab(task).tabIndex = selected ? 0 : -1;
+      document.getElementById(task + 'Panel').hidden = !selected;
+    });
+    postForm.hidden = name !== 'editor' && name !== 'starter';
+    if (focusPanel) {
+      var heading = document.getElementById(name === 'editor' ? 'formTitle' : name + 'Heading');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }
+  taskNames.forEach(function (name, index) {
+    var tab = taskTab(name);
+    tab.addEventListener('click', function () { showTask(name, true); });
+    tab.addEventListener('keydown', function (e) {
+      var next;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (index + 1) % taskNames.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (index + taskNames.length - 1) % taskNames.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = taskNames.length - 1;
+      else return;
+      e.preventDefault(); showTask(taskNames[next]); taskTab(taskNames[next]).focus();
+    });
+  });
+  fCategory.addEventListener('input', function () { tCategory.value = fCategory.value; });
+  tCategory.addEventListener('input', function () { fCategory.value = tCategory.value; });
+  if (window.matchMedia) {
+    var compactNav = window.matchMedia('(max-width:800px)');
+    function orientTabs() { tabList.setAttribute('aria-orientation', compactNav.matches ? 'horizontal' : 'vertical'); }
+    orientTabs();
+    if (compactNav.addEventListener) compactNav.addEventListener('change', orientTabs);
+  }
+  showTask('editor');
 
   function escapeText(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
   function fmtDate(s) { try { return new Date(s).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
@@ -201,10 +245,12 @@
       setEditorHtml(bodyToHtml(p.body));
       fPublished.checked = !!p.published;
       formTitle.textContent = 'Edit post';
+      taskTab('editor').textContent = 'Edit post';
+      document.getElementById('starterEditNotice').hidden = false;
       resetBtn.style.display = '';
-      starter.open = false;
       postPreview.hidden = true;
       setEditorStatus('');
+      showTask('editor', true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -222,6 +268,7 @@
   // ---- save (insert or update) ----
   postForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (activeTask === 'starter') { document.getElementById('applyStarter').click(); return; }
     if (previewOnly) { saveStatus.textContent = 'Saving is disabled in this preview. Use Preview post to review your writing.'; return; }
     var title = fTitle.value.trim();
     if (!title) { saveStatus.textContent = 'A title is required.'; saveStatus.className = 'form-status err'; return; }
@@ -261,6 +308,8 @@
     postPreview.hidden = true;
     setEditorHtml('');
     formTitle.textContent = 'New post';
+    taskTab('editor').textContent = 'New post';
+    document.getElementById('starterEditNotice').hidden = true;
     resetBtn.style.display = 'none';
     setEditorStatus('');
   }
@@ -280,6 +329,8 @@
     postPreview.hidden = true;
     starterStatus.textContent = 'Format applied. Review the body below, choose the date, then preview before saving.';
     starterStatus.className = 'form-status ok';
+    setEditorStatus('Friday format applied. Review your post below, then preview before saving.');
+    showTask('editor', true);
   });
 
   document.getElementById('previewPost').addEventListener('click', function () {

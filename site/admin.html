@@ -44,24 +44,30 @@
 
   <div id="adminView" style="display:none">
     <p id="previewNotice" class="preview-notice" hidden>Draft editor preview. Try the starter, open a published post or preview your writing. Saving, publishing, uploads and account changes are disabled here.</p>
-    <div class="admin-card">
-      <div class="admin-session">
-        <span class="muted-note">Signed in as <b id="whoami"></b></span>
-        <button type="button" class="mini" id="signOutBtn">Sign out</button>
-      </div>
+    <div class="admin-session-bar">
+      <span class="muted-note">Signed in as <b id="whoami"></b></span>
+      <button type="button" class="mini" id="signOutBtn">Sign out</button>
     </div>
-
-    <div class="admin-card">
-      <h2 id="formTitle">New post</h2>
-      <form id="postForm" class="form" novalidate>
-        <div class="field">
-          <label for="fCategory">Category</label>
-          <input id="fCategory" type="text" list="categoryOptions" maxlength="80" placeholder="Choose an existing category or type a new one">
-          <datalist id="categoryOptions"></datalist>
+    <div class="admin-workspace">
+      <div class="admin-sidebar">
+        <p class="admin-nav-label">Your workspace</p>
+        <div id="adminTabs" class="admin-tabs" role="tablist" aria-label="Admin tasks" aria-orientation="vertical">
+          <button type="button" id="tabEditor" role="tab" aria-controls="editorPanel" aria-selected="true" tabindex="0">New post</button>
+          <button type="button" id="tabStarter" role="tab" aria-controls="starterPanel" aria-selected="false" tabindex="-1">Friday Insight starter</button>
+          <button type="button" id="tabPosts" role="tab" aria-controls="postsPanel" aria-selected="false" tabindex="-1">Your posts</button>
+          <button type="button" id="tabAccount" role="tab" aria-controls="accountPanel" aria-selected="false" tabindex="-1">Account</button>
         </div>
-        <details class="friday-starter" id="fridayStarter">
-          <summary>Friday Insight starter</summary>
-          <p class="muted-note">Fill in the sections below to create your usual Friday format, then make any final edits in the body editor. Blank optional sections are left out.</p>
+        <a class="admin-site-link" href="insights.html">View public Insights &rarr;</a>
+      </div>
+      <div class="admin-main">
+        <form id="postForm" class="admin-card admin-compose" novalidate>
+          <section id="starterPanel" class="admin-panel" role="tabpanel" aria-labelledby="tabStarter" hidden>
+            <h2 id="starterHeading" tabindex="-1">Friday Insight starter</h2>
+            <p class="admin-panel-intro">Build your weekly Insight one section at a time. Continue to the editor to review the finished post, choose its date and preview it.</p>
+            <p id="starterEditNotice" class="admin-edit-note" hidden>You are editing an existing post. Applying this starter will replace its title, summary and body after confirmation.</p>
+            <div class="field"><label for="tCategory">Category</label><input id="tCategory" type="text" list="categoryOptions" maxlength="80" placeholder="Choose a category or type a new one"></div>
+            <div class="friday-starter" id="fridayStarter">
+<p class="muted-note">Fill in the sections below to create your usual Friday format, then make any final edits in the body editor. Blank optional sections are left out.</p>
           <div class="starter-grid">
             <div class="field"><label for="tNumber">Insight number</label><input id="tNumber" type="number" min="1" step="1"></div>
             <div class="field"><label for="tHeadline">Headline</label><input id="tHeadline" type="text" maxlength="160"></div>
@@ -72,9 +78,20 @@
           <div class="field"><label for="tTakeaway">💡 Friday Takeaway</label><textarea id="tTakeaway" rows="3"></textarea></div>
           <div class="field"><label for="tHashtags">Hashtags <span class="muted-note">(optional)</span></label><input id="tHashtags" type="text" placeholder="#IntiEdge #FridayInsight"></div>
           <p class="muted-note">Your name, title and IntiEdge signature are included automatically.</p>
-          <button class="mini" type="button" id="applyStarter">Use this format</button>
+          <button class="mini" type="button" id="applyStarter">Continue to editor</button>
           <span class="form-status" id="starterStatus" role="status"></span>
-        </details>
+            </div>
+          </section>
+          <section id="editorPanel" class="admin-panel" role="tabpanel" aria-labelledby="tabEditor">
+            <h2 id="formTitle" tabindex="-1">New post</h2>
+            <p class="admin-panel-intro">Write freely here, or choose the Friday Insight starter for your weekly format. Switching tabs keeps your work in place.</p>
+
+        <div class="field">
+          <label for="fCategory">Category</label>
+          <input id="fCategory" type="text" list="categoryOptions" maxlength="80" placeholder="Choose an existing category or type a new one">
+          <datalist id="categoryOptions"></datalist>
+        </div>
+
         <div class="field">
           <label for="fTitle">Title</label>
           <input type="text" id="fTitle" required>
@@ -100,18 +117,20 @@
           <button type="button" class="mini" id="resetBtn" style="display:none">Cancel edit</button>
           <span class="form-status" id="saveStatus"></span>
         </div>
-      </form>
-      <section class="post-full admin-post-preview" id="postPreview" aria-label="Post preview" hidden></section>
-    </div>
 
-    <div class="admin-card">
-      <h2>Your posts</h2>
-      <div id="postsAdmin"></div>
-    </div>
-
-    <div class="admin-card">
-      <h2>Change password</h2>
-      <form id="pwForm" class="form" novalidate>
+            <section class="post-full admin-post-preview" id="postPreview" aria-label="Post preview" hidden></section>
+          </section>
+        </form>
+        <section id="postsPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabPosts" hidden>
+          <h2 id="postsHeading" tabindex="-1">Your posts</h2>
+          <p class="admin-panel-intro">Choose a post to open it in the editor. Published posts are visible on the Insights page; drafts stay private.</p>
+          <div id="postsAdmin"></div>
+        </section>
+        <section id="accountPanel" class="admin-card admin-panel" role="tabpanel" aria-labelledby="tabAccount" hidden>
+          <h2 id="accountHeading" tabindex="-1">Account</h2>
+          <p class="admin-panel-intro">Update your password. Use Sign out above when you are finished.</p>
+          <h3>Change password</h3>
+<form id="pwForm" class="form" novalidate>
         <div class="field">
           <label for="pwNew">New password</label>
           <input type="password" id="pwNew" autocomplete="new-password" minlength="8" required>
@@ -121,6 +140,8 @@
           <span class="form-status" id="pwStatus"></span>
         </div>
       </form>
+        </section>
+      </div>
     </div>
   </div>
 </div>
