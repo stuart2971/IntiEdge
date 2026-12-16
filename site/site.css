@@ -595,6 +595,14 @@ body.ins.post-view .hero h1,body.ins.post-view .hero p{display:none}
 /* Draft revision: full-width shell, comfortable copy and compact discovery. */
 .hero > p,.lede{max-width:76ch}
 .hero-home .np-only p{max-width:58ch}
+.hero-home .np-only p+p{margin-top:-10px}
+body.home.np .result .capacity-heading{color:#fff;font-size:24px;line-height:1.25;margin-bottom:28px}
+body.home.np .result .capacity-unit{font-size:18px;white-space:nowrap;color:#C7D5F2}
+body.home.np .result .capacity-question{margin-top:30px;color:#EAF2FF;font-size:18px}
+body.home.np .proof-band p{max-width:58ch}
+.proof-stat .np-only{display:none}
+body.home.np .proof-stat .np-only{display:block}
+body.np nav a[href="about.html"],body.home.np #about{display:none}
 .hero-home:has(.np-only){height:auto}
 .hero-home .np-only .btn{margin-top:0}
 body.home.np .ch-hint,body.home.np #challenges .lede{display:none}

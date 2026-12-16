@@ -43,6 +43,7 @@ if (rRep) {
   const rProc = document.getElementById('rProc'), rRate = document.getElementById('rRate');
   const oRep = document.getElementById('oRep'), oProc = document.getElementById('oProc'), oRate = document.getElementById('oRate');
   const hrs = document.getElementById('hrs'), dollars = document.getElementById('dollars');
+  const missionHours = document.getElementById('missionHours');
   const fill = s => s.style.setProperty('--fill', ((s.value - s.min) / (s.max - s.min) * 100) + '%');
   function recalc() {
     oRep.textContent = rRep.value;
@@ -51,6 +52,7 @@ if (rRep) {
     [rRep, rProc, rRate].forEach(fill);
     const savedHours = Math.round((+rRep.value + +rProc.value) * 0.5 * 12);
     hrs.textContent = savedHours.toLocaleString('en-CA');
+    if (missionHours) missionHours.textContent = hrs.textContent;
     dollars.textContent = (savedHours * +rRate.value).toLocaleString('en-CA');
   }
   applyCalcPersona = persona => {
