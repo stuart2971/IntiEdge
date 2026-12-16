@@ -86,13 +86,14 @@
           <div class="ctl">
             <label for="rProc"><span class="business-only">Hours spent on manual processing each month</span><span class="np-only">Hours spent on manual administrative tasks each month</span> <output id="oProc">100</output></label>
             <input type="range" id="rProc" min="20" max="500" value="100" step="10">
-            <div class="hintline"><span class="mm-only">Invoicing, accounts payable, data entry, copying between systems.</span><span class="sb-only">Invoicing, paying bills, data entry, retyping things between tools.</span><span class="np-only">Include invoice entry, expense claims, approval follow-ups, and copying data between systems.</span></div>
+            <div class="hintline"><span class="mm-only">Invoicing, accounts payable, data entry, copying between systems.</span><span class="sb-only">Invoicing, paying bills, data entry, retyping things between tools.</span><span class="np-only">Include invoice processing, expense claims, payroll administration, employee and volunteer onboarding, approval follow-ups, recordkeeping and duplicate data entry.</span></div>
           </div>
           <div class="ctl">
-            <label for="rRate">Average loaded cost per hour <output id="oRate">$55</output></label>
+            <label for="rRate"><span class="business-only">Average loaded cost per hour</span><span class="np-only">Average employee cost per hour</span> <output id="oRate">$55</output></label>
             <input type="range" id="rRate" min="30" max="150" value="55" step="5">
-            <div class="hintline"><span class="business-only">Salary plus overhead for the people doing this work.</span><span class="np-only">Include wages, benefits, and employer payroll costs for the people doing the work.</span></div>
+            <div class="hintline"><span class="business-only">Salary plus overhead for the people doing this work.</span><span class="np-only">Include wages, benefits and employer payroll contributions to reflect the full cost of staff time.</span></div>
           </div>
+          <p class="np-only mission-note">Imagine what your organization could achieve by reinvesting that time into your mission.</p>
         </div>
         <div class="result">
           <h3 class="np-only capacity-heading">More Time for What Matters</h3>
@@ -120,7 +121,7 @@
         </div>
         <div class="proof-stats">
           <div class="proof-stat"><b>50%</b><span class="business-only">less time spent on accounts payable processing</span><span class="np-only">Reduction in time spent processing accounts payable.</span></div>
-          <div class="proof-stat"><b>3&rarr;1</b><span>weeks to close the invoicing cycle</span></div>
+          <div class="proof-stat"><b class="business-only">3&rarr;1</b><b class="np-only">30 &rarr; 5</b><span class="business-only">weeks to close the invoicing cycle</span><span class="np-only">Days to complete month-end reporting, enabling faster, more informed decisions.</span></div>
         </div>
       </div>
     </div>
@@ -145,25 +146,33 @@
     <div class="block" id="challenges">
       <div class="swap">
         <h2 class="mm-only">The challenges we're hired for</h2>
-        <h2 class="sb-only">Do any of these sound familiar?</h2><h2 class="np-only">Do any of these sound familiar?</h2>
+        <h2 class="sb-only">Do any of these sound familiar?</h2><h2 class="np-only">Does This Sound Like Your Organization?</h2>
         <p class="lede"><span class="mm-only">Six patterns we see in growing organizations. Open one to see how <span class="brand"><span class="i">Inti</span><span class="e1">E</span><span class="e2">d</span><span class="e3">g</span><span class="e4">e</span></span> responds.</span><span class="sb-only">If you've said any of these out loud this month, you're who we built this for. Open one to see our answer.</span></p>
       </div>
       <div class="acc swap">
         <div class="acc-item np-only">
           <button class="acc-head" aria-expanded="false"><h3>“Every funder report feels like starting from scratch.”</h3><span class="x"></span></button>
-          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We help you track spending by grant or program, monitor eligible expenses, and stay ahead of reporting deadlines. Your team can see what’s been spent, what’s available, and what’s due.</p></div></div></div>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Centralize grant agreements, funding restrictions and reporting deadlines.</li><li>Standardize financial and program reporting templates.</li><li>Automate data collection and reconciliation across systems.</li><li>Establish clear accountability for reporting requirements and submissions.</li></ul></div></div></div>
         </div>
         <div class="acc-item np-only">
           <button class="acc-head" aria-expanded="false"><h3>“Getting ready for an audit takes weeks.”</h3><span class="x"></span></button>
-          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We build clear approval steps, monthly reconciliations, and accessible supporting records into your day-to-day work. When someone asks who approved a payment or which grant covered it, your team can find the answer quickly.</p></div></div></div>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Strengthen internal controls and approval processes.</li><li>Establish digital audit trails and centralized documentation.</li><li>Implement standardized reconciliations and financial closing procedures.</li><li>Build continuous audit readiness into everyday operations.</li></ul></div></div></div>
         </div>
         <div class="acc-item np-only">
-          <button class="acc-head" aria-expanded="false"><h3>“Our board asks what we spent and what it delivered. The answers live in different systems.”</h3><span class="x"></span></button>
-          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We help connect your accounting software with the tools your team uses to manage programs. That makes it easier to see spending alongside program milestones and flag budget pressures early.</p></div></div></div>
+          <button class="acc-head" aria-expanded="false"><h3>“Our board wants to know what we spent and what we achieved.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Connect financial performance with program outcomes.</li><li>Develop meaningful KPIs and impact measurement frameworks.</li><li>Create interactive dashboards and board-ready reports.</li><li>Improve visibility into funding utilization, organizational risks and strategic priorities.</li></ul></div></div></div>
         </div>
         <div class="acc-item np-only">
-          <button class="acc-head" aria-expanded="false"><h3>“We’re delivering more programs with the same small team.”</h3><span class="x"></span></button>
-          <div class="acc-body"><div class="inner"><div><b>How we help</b><p>We automate routine work such as capturing invoices and receipts, routing approvals, and compiling reports. Your team keeps control of payment decisions and gets the training and documentation to run the new workflows day to day.</p></div></div></div>
+          <button class="acc-head" aria-expanded="false"><h3>“Our HR policies and governance practices haven’t kept pace with our growth.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Review and modernize HR policies and employee handbooks.</li><li>Strengthen employee and volunteer onboarding, engagement and performance management.</li><li>Clarify board, management and committee roles and responsibilities.</li><li>Establish governance policies, compliance calendars and risk management frameworks.</li></ul></div></div></div>
+        </div>
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“Our people spend too much time on administration.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Identify bottlenecks, duplicate work and unnecessary administrative steps.</li><li>Streamline workflows across finance, HR, fundraising and program delivery.</li><li>Integrate existing systems and introduce practical AI and automation solutions.</li><li>Develop standard operating procedures and train staff to sustain improvements.</li></ul></div></div></div>
+        </div>
+        <div class="acc-item np-only">
+          <button class="acc-head" aria-expanded="false"><h3>“We’re expected to do more with the same limited resources.”</h3><span class="x"></span></button>
+          <div class="acc-body"><div class="inner"><div><b>How we help</b><ul><li>Assess program costs, funding gaps and financial sustainability.</li><li>Develop budgets, cash flow forecasts and funding scenarios.</li><li>Identify opportunities to reduce costs and improve resource allocation.</li><li>Align staffing capacity, technology investments and operational priorities with your mission.</li></ul></div></div></div>
         </div>
         <div class="acc-item mm-only">
           <button class="acc-head"><h3>Limited visibility into performance and profitability</h3><span class="x"></span></button>
@@ -215,6 +224,10 @@
           <div class="acc-body"><div class="inner"><div><b>Our answer</b><p>A senior finance leader in your corner for a few hours a week, not a six-figure hire. Scale up or down as you need.</p></div></div></div>
         </div>
       </div>
+      <div class="np-only mission-action rv">
+        <p>Every dollar has a purpose. Every hour has value. Every improvement can extend your impact.</p>
+        <a class="btn" href="contact.html#schedule">Let's Discuss Your Organization's Needs</a>
+      </div>
       <p class="ch-hint swap"><span class="mm-only">Recognize two or more? That's exactly when a discovery call is worth 30 minutes.</span><span class="sb-only">Nodding at even one of these? That's worth a 30-minute conversation.</span></p>
     </div>
 
@@ -241,7 +254,8 @@
     </div>
 
     <div class="block" id="approach">
-      <h2 class="rv">How we get there</h2>
+      <h2 class="rv"><span class="business-only">How we get there</span><span class="np-only">From Mission to Measurable Impact</span></h2>
+      <p class="lede rv np-only">Our collaborative, four-phase approach is tailored to your organization's mission, resources and capacity. We work alongside your leadership, staff and board to create practical improvements that last.</p>
       <div class="how-grid" id="howGrid">
         <div class="how-line"><i></i></div>
         <div class="st rv"><b>Discover &amp; Assess</b><i>Weeks 1 to 2</i><p>Interviews, current state assessment, process mapping, and opportunity identification.</p></div>
