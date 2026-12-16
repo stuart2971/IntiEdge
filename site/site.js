@@ -69,6 +69,14 @@ if (rRep) {
 
 // persona: the choice persists across pages (applied to <body> before paint by
 // the inline head script); the toggle itself now lives only on the home hero.
+function setAccordionState(item, expanded) {
+  const head = item.querySelector('.acc-head'), body = item.querySelector('.acc-body');
+  item.classList.toggle('open', expanded);
+  head.setAttribute('aria-expanded', String(expanded));
+  body.setAttribute('aria-hidden', String(!expanded));
+  body.inert = !expanded;
+  body.style.maxHeight = expanded ? body.scrollHeight + 'px' : '0';
+}
 let persona = document.body.classList.contains('np') ? 'np' : document.body.classList.contains('sb') ? 'sb' : 'mm';
 const personaButtons = ['mm', 'sb', 'np'].map(value => ({value, el: document.getElementById('seg' + value.toUpperCase())})).filter(button => button.el);
 function setPersona(value, persist = true) {
@@ -82,11 +90,7 @@ function setPersona(value, persist = true) {
   });
   applyCalcPersona(persona);
   if (persist) { try { localStorage.setItem('iePersona', persona); } catch (e) {} }
-  document.querySelectorAll('.acc-item.open').forEach(item => {
-    item.classList.remove('open');
-    item.querySelector('.acc-body').style.maxHeight = '0';
-    item.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
-  });
+  document.querySelectorAll('.acc-item.open').forEach(item => setAccordionState(item, false));
   if (persist && !reduce) {
     document.body.classList.remove('switched');
     void document.body.offsetWidth;
@@ -107,19 +111,17 @@ personaButtons.forEach((button, index) => {
 });
 
 // challenges accordion: one open at a time
-document.querySelectorAll('.acc-head').forEach(head => head.addEventListener('click', () => {
-  const item = head.parentElement, body = item.querySelector('.acc-body'), wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.acc-item.open').forEach(o => {
-    o.classList.remove('open');
-    o.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
-    o.querySelector('.acc-body').style.maxHeight = '0';
+document.querySelectorAll('.acc-head').forEach((head, index) => {
+  const item = head.parentElement, body = item.querySelector('.acc-body');
+  if (!body.id) body.id = 'challenge-answer-' + (index + 1);
+  head.setAttribute('aria-controls', body.id);
+  setAccordionState(item, item.classList.contains('open'));
+  head.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(other => setAccordionState(other, false));
+    if (!wasOpen) setAccordionState(item, true);
   });
-  if (!wasOpen) {
-    item.classList.add('open');
-    head.setAttribute('aria-expanded', 'true');
-    body.style.maxHeight = body.scrollHeight + 'px';
-  }
-}));
+});
 window.addEventListener('resize', () => {
   document.querySelectorAll('.acc-item.open .acc-body').forEach(body => {
     body.style.maxHeight = body.scrollHeight + 'px';
